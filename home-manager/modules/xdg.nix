@@ -4,7 +4,7 @@
       enable = true;
 
       defaultApplications = {
-        "inode/directory" = [ "org.kde.dolphin.desktop" ];
+        "inode/directory" = [ "yazi.desktop" ];
 
         "text/html" = [ "zen.desktop" ];
         "x-scheme-handler/http" = [ "zen.desktop" ];
@@ -34,27 +34,38 @@
       enable = true;
 
       extraPortals = [
-        pkgs.kdePackages.xdg-desktop-portal-kde
         pkgs.xdg-desktop-portal-gtk
         pkgs.xdg-desktop-portal-gnome
+        pkgs.xdg-desktop-portal-termfilechooser
       ];
 
       config = {
-        common = {
-          default = [
-            "gnome"
-            "gtk"
-          ];
-        };
+        common.default = [
+          "gnome"
+          "gtk"
+        ];
 
         niri = {
           default = [
             "gnome"
             "gtk"
           ];
-          "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+
+          "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
         };
       };
+    };
+
+    configFile."xdg-desktop-portal-termfilechooser/config" = {
+      force = true;
+      text = ''
+        [filechooser]
+        cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+        env=TERMCMD=kitty --class=file_chooser
+        default_dir=$HOME
+        open_mode=suggested
+        save_mode=last
+      '';
     };
   };
 }

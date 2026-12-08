@@ -64,6 +64,7 @@ in
     mediainfo
     inetutils
     neovim-remote
+    docker-compose
 
     # Apps
     godot-mono

@@ -127,14 +127,24 @@ in
       }
 
       def "nx mn" [...args] {
-        ^zellij --new-session-with-layout nix
+        if "nix" in (^zellij list-sessions --short | lines) {
+          ^zellij attach nix
+        } else {
+          ^zellij --session nix --new-session-with-layout nix
+        }
       }
-
 
       def --env "nix shell" [...args: string] {
           with-env { IN_NIX_SHELL: "true" } {
               ^nix shell ...$args
           }
+      }
+
+      def "zexit" [...args] {
+        match ($env.zellij_session_name? | default "") {
+          "" => {}
+          $session => { ^zellij d -f $session }
+        }
       }
     '';
   };

@@ -3,7 +3,7 @@ let
   shell = "noctalia msg";
   term = "kitty";
   browser = "zen-beta";
-  files = "dolphin";
+  files = "yazi";
 in
 {
   programs.niri.settings.binds = {
@@ -18,7 +18,10 @@ in
 
     "Mod+Return".action.spawn = [ term ];
     "Mod+B".action.spawn = [ browser ];
-    "Mod+D".action.spawn = [ files ];
+    "Mod+D".action.spawn = [
+      term
+      files
+    ];
 
     "Mod+A".action.spawn = [
       "sh"

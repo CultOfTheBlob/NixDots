@@ -46,6 +46,16 @@
       };
     }
     {
+      matches = [ { app-id = "file_chooser"; } ];
+      open-floating = true;
+      default-window-height = {
+        proportion = 0.7;
+      };
+      default-column-width = {
+        proportion = 0.7;
+      };
+    }
+    {
       matches = [ { app-id = "pavucontrol|org.pulseaudio.pavucontrol|com.saivert.pwvucontrol"; } ];
       open-floating = true;
     }

@@ -25,7 +25,7 @@
 
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.bash}/bin/bash -c 'sleep 3; ${pkgs.openrgb-with-all-plugins}/bin/openrgb --mode static --color 0169FB'";
+      ExecStart = "${pkgs.bash}/bin/bash -c 'sleep 3; ${pkgs.openrgb-with-all-plugins}/bin/openrgb --mode off'";
     };
   };
 }

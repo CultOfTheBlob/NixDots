@@ -7,9 +7,9 @@
       enable = true;
 
       extraPortals = [
-        pkgs.kdePackages.xdg-desktop-portal-kde
         pkgs.xdg-desktop-portal-gtk
         pkgs.xdg-desktop-portal-gnome
+        pkgs.xdg-desktop-portal-termfilechooser
       ];
 
       config = {
@@ -25,7 +25,8 @@
             "gnome"
             "gtk"
           ];
-          "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+
+          "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
         };
       };
     };

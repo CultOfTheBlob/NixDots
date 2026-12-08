@@ -8,6 +8,8 @@
       default_layout = "default";
       default_mode = "normal";
       mouse_mode = false;
+      show_startup_tips = false;
+      ui.pane_frames.hide_session_name = true;
     };
 
     extraConfig = /* kdl */ ''
@@ -67,6 +69,7 @@
           bind "n" { NewTab; }
           bind "x" { CloseTab; }
           bind "s" { ToggleActiveSyncTab; }
+          bind "r" { SwitchToMode "renametab"; }
 
           bind "1" { GoToTab 1; }
           bind "2" { GoToTab 2; }
@@ -133,9 +136,17 @@
         }
 
         locked clear-defaults=true {}
-        renamepane clear-defaults=true {}
-        renametab clear-defaults=true {}
+
+        renamepane clear-defaults=true {
+          bind "Enter" "Esc" { SwitchToMode "tab"; }
+        }
+
+        renametab clear-defaults=true {
+          bind "Enter" "Esc" { SwitchToMode "tab"; }
+        }
+
         session clear-defaults=true {}
+
         tmux clear-defaults=true {}
       }
     '';

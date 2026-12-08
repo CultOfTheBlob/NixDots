@@ -13,6 +13,7 @@
         "wheel"
         "storage"
         "plugdev"
+        "docker"
       ];
     };
   };

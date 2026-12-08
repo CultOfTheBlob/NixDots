@@ -15,7 +15,7 @@
           border_width = 1.0;
           end = [
             "notifications"
-            # "tray"
+            "tray"
             "spacer-20"
             "audio_visualizer"
             "media"
@@ -461,6 +461,7 @@
           };
         };
         tray = {
+          peek = true;
           show_tooltip = false;
           actions = {
             middle = "none";
