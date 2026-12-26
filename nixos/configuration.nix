@@ -9,7 +9,8 @@
   ];
 
   fonts.packages = with pkgs; [
-    nerd-fonts.iosevka
+    nerd-fonts.fira-code
+    dejavu_fonts
   ];
 
   networking.hostName = host;

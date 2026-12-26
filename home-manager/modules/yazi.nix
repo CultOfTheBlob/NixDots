@@ -22,7 +22,6 @@
         yatline-githead
         smart-enter
         rich-preview
-        restore
         piper
         ouch
         git
@@ -226,12 +225,6 @@
         }
 
         {
-          on = "u";
-          run = "plugin restore";
-          desc = "undo";
-        }
-
-        {
           on = "C";
           run = "plugin ouch";
         }
@@ -290,23 +283,6 @@
       require("smart-enter"):setup(${
         toLua { } {
           open_multi = true;
-        }
-      })
-
-      require("restore"):setup(${
-        toLua { } {
-          show_confirm = false;
-
-          theme = {
-            title = "#${config.colors.base08}";
-            header = "#${config.colors.base0B}";
-            header_warning = "#${config.colors.base0A}";
-
-            list_item = {
-              odd = "#${config.colors.base08}";
-              even = "#${config.colors.base08}";
-            };
-          };
         }
       })
 

@@ -30,7 +30,7 @@
     };
 
     quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
+      url = "github:quickshell-mirror/quickshell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -41,11 +41,6 @@
 
     projman = {
       url = "github:CultOfTheBlob/ProjMan";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nvf = {
-      url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -77,11 +72,6 @@
     drift = {
       url = "github:phlx0/drift";
       flake = false;
-    };
-
-    qml-language-server = {
-      url = "github:cushycush/qml-language-server";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     zen-browser = {
@@ -136,7 +126,6 @@
           inputs.niri.homeModules.niri
           inputs.noctalia.homeModules.default
           inputs.stylix.homeModules.stylix
-          inputs.nvf.homeModules.default
           inputs.nixcord.homeModules.nixcord
           inputs.spicetify-nix.homeManagerModules.default
           inputs.zen-browser.homeModules.default

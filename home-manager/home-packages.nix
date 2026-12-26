@@ -65,6 +65,8 @@ in
     inetutils
     neovim-remote
     docker-compose
+    umu-launcher
+    winetricks
 
     # Apps
     godot-mono
@@ -80,7 +82,6 @@ in
     inkscape-with-extensions
     gimp-with-plugins
     ristretto
-    obsidian
     gparted
     qalculate-gtk
     prismlauncher
@@ -88,7 +89,6 @@ in
     foliate
     davinci-resolve
     audacity
-    brave-origin
 
     # Utils
     inputs.quickshell.packages.${system}.default
